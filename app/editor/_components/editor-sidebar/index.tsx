@@ -22,14 +22,14 @@ const EditorSidebar = (props: Props) => {
     >
       <Tabs
         className="w-full "
-        defaultValue="Settings"
+        defaultValue="Components"
       >
         <SheetContent
           // showX={false}
           side="left"
           allowClose={false}
           className={clsx(
-            'mt-[97px] w-16 z-[80] shadow-none  p-0 focus:border-none transition-all overflow-hidden',
+            'mt-[97px] w-16 z-[80] shadow-none p-0 focus:border-none transition-all overflow-hidden bg-slate-800 border-slate-700',
             { hidden: state.editor.previewMode }
           )}
         >
@@ -40,15 +40,15 @@ const EditorSidebar = (props: Props) => {
           side="left"
           allowClose={false}
           className={clsx(
-            'mt-[97px] w-80 z-[40] shadow-none p-0 ml-16 bg-background h-full transition-all overflow-hidden',
+            'mt-[97px] w-80 z-[40] shadow-none p-0 ml-16 bg-slate-900 h-full transition-all overflow-hidden border-slate-800',
             { hidden: state.editor.previewMode }
           )}
         >
           <div className="grid gap-4 h-full pb-36 overflow-scroll no-scrollbar">
             <TabsContent value="Settings">
-              <SheetHeader className="text-left p-6">
-                <SheetTitle>Styles</SheetTitle>
-                <SheetDescription>
+              <SheetHeader className="text-left p-6 bg-slate-900">
+                <SheetTitle className="text-white">Styles</SheetTitle>
+                <SheetDescription className="text-slate-400">
                   Show your creativity! You can customize every component as you
                   like.
                 </SheetDescription>
@@ -59,12 +59,6 @@ const EditorSidebar = (props: Props) => {
               {/* <MediaBucketTab subaccountId={subaccountId} /> */}
             </TabsContent>
             <TabsContent value="Components">
-              <SheetHeader className="text-left p-6 ">
-                <SheetTitle>Components</SheetTitle>
-                <SheetDescription>
-                  You can drag and drop components on the canvas
-                </SheetDescription>
-              </SheetHeader>
               <ComponentsTab />
             </TabsContent>
           </div>

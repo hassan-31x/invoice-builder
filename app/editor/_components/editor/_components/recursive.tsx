@@ -1,5 +1,8 @@
 import TextComponent from './text'
 import Container from './container'
+import ImageComponent from './image'
+import DividerComponent from './divider'
+import FormInputComponent from './form-input'
 // import VideoComponent from './video'
 // import LinkComponent from './link-component'
 // import ContactFormComponent from './contact-form-component'
@@ -12,6 +15,7 @@ type Props = {
 const Recursive = ({ element }: Props) => {
   switch (element.type) {
     case 'text':
+    case 'rotateText':
       return <TextComponent element={element} />
     case 'container':
       return <Container element={element} />
@@ -22,9 +26,31 @@ const Recursive = ({ element }: Props) => {
     // case 'paymentForm':
     //   return <Checkout element={element} />
     case '2Col':
+    case '3Col':
+    case '4Col':
+    case '5Col':
+    case '6Col':
+    case '7Col':
       return <Container element={element} />
     case '__body':
       return <Container element={element} />
+    case 'image':
+      return <ImageComponent element={element} />
+    case 'divider':
+      return <DividerComponent element={element} />
+    case 'textInput':
+    case 'select':
+    case 'checkbox':
+    case 'radio':
+    case 'textarea':
+      return <FormInputComponent element={element} />
+    case 'spacer':
+    case 'pageBreak':
+    case 'table':
+    case 'barcode':
+    case 'qrCode':
+    case 'signature':
+      return <TextComponent element={element} />
 
     // case 'link':
     //   return <LinkComponent element={element} />

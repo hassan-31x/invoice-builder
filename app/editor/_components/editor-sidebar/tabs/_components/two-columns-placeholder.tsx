@@ -10,10 +10,10 @@ const TwoColumnsPlaceholder = (props: Props) => {
     <div
       draggable
       onDragStart={(e) => handleDragStart(e, '2Col')}
-      className=" h-14 w-14 bg-muted/70 rounded-lg p-2 flex flex-row gap-[4px]"
+      className="h-12 w-12 bg-slate-700 rounded-lg p-2 flex flex-row gap-[1px] cursor-grab hover:bg-slate-600 transition-colors border border-slate-600"
     >
-      <div className="border-dashed border-[1px] h-full rounded-sm bg-muted border-muted-foreground/50 w-full"></div>
-      <div className="border-dashed border-[1px] h-full rounded-sm bg-muted border-muted-foreground/50 w-full"></div>
+      <div className="border-dashed border-[1px] h-full rounded-sm bg-slate-600 border-slate-400 w-full"></div>
+      <div className="border-dashed border-[1px] h-full rounded-sm bg-slate-600 border-slate-400 w-full"></div>
     </div>
   )
 }

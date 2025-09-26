@@ -1,94 +1,233 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import TextPlaceholder from "./text-placeholder";
-import ContainerPlaceholder from "./container-placeholder";
-import VideoPlaceholder from "./video-placeholder";
+import OneColumnPlaceholder from "./one-column-placeholder";
 import TwoColumnsPlaceholder from "./two-columns-placeholder";
-import LinkPlaceholder from "./link-placeholder";
-import ContactFormComponentPlaceholder from "./contact-form-placeholder";
-import CheckoutPlaceholder from "./checkout-placeholder";
+import ThreeColumnsPlaceholder from "./three-columns-placeholder";
+import FourColumnsPlaceholder from "./four-columns-placeholder";
+import FiveColumnsPlaceholder from "./five-columns-placeholder";
+import SixColumnsPlaceholder from "./six-columns-placeholder";
+import SevenColumnsPlaceholder from "./seven-columns-placeholder";
+import ImagePlaceholder from "./image-placeholder";
+import DividerPlaceholder from "./divider-placeholder";
+import SpacerPlaceholder from "./spacer-placeholder";
+import PageBreakPlaceholder from "./page-break-placeholder";
+import TablePlaceholder from "./table-placeholder";
+import BarcodePlaceholder from "./barcode-placeholder";
+import QRCodePlaceholder from "./qrcode-placeholder";
+import SignaturePlaceholder from "./signature-placeholder";
+import RotateTextPlaceholder from "./rotate-text-placeholder";
+import TextInputPlaceholder from "./text-input-placeholder";
+import SelectPlaceholder from "./select-placeholder";
+import CheckboxPlaceholder from "./checkbox-placeholder";
+import RadioPlaceholder from "./radio-placeholder";
+import TextareaPlaceholder from "./textarea-placeholder";
 
 type ElementsType = {
   Component: React.ReactNode;
   label: string;
   id: EditorBtns;
-  group: "layout" | "elements";
+  group: "general" | "columns" | "forms";
 };
 
 const ComponentsTab = () => {
   const elements: ElementsType[] = [
+    // General Elements
     {
       Component: <TextPlaceholder />,
-      label: "Text",
+      label: "Text/HTML",
       id: "text",
-      group: "elements",
+      group: "general",
     },
     {
-      Component: <ContainerPlaceholder />,
-      label: "Container",
+      Component: <ImagePlaceholder />,
+      label: "Image",
+      id: "image",
+      group: "general",
+    },
+    {
+      Component: <DividerPlaceholder />,
+      label: "Divider",
+      id: "divider",
+      group: "general",
+    },
+    {
+      Component: <SpacerPlaceholder />,
+      label: "Spacer",
+      id: "spacer",
+      group: "general",
+    },
+    {
+      Component: <RotateTextPlaceholder />,
+      label: "Rotate Text",
+      id: "rotateText",
+      group: "general",
+    },
+    {
+      Component: <PageBreakPlaceholder />,
+      label: "Page Break",
+      id: "pageBreak",
+      group: "general",
+    },
+    {
+      Component: <TablePlaceholder />,
+      label: "Table",
+      id: "table",
+      group: "general",
+    },
+    {
+      Component: <BarcodePlaceholder />,
+      label: "Barcode",
+      id: "barcode",
+      group: "general",
+    },
+    {
+      Component: <QRCodePlaceholder />,
+      label: "QR Code",
+      id: "qrCode",
+      group: "general",
+    },
+    {
+      Component: <SignaturePlaceholder />,
+      label: "Signature",
+      id: "signature",
+      group: "general",
+    },
+    
+    // Column Elements
+    {
+      Component: <OneColumnPlaceholder />,
+      label: "1 Column",
       id: "container",
-      group: "layout",
+      group: "columns",
     },
     {
       Component: <TwoColumnsPlaceholder />,
       label: "2 Columns",
       id: "2Col",
-      group: "layout",
+      group: "columns",
     },
     {
-      Component: <VideoPlaceholder />,
-      label: "Video",
-      id: "video",
-      group: "elements",
+      Component: <ThreeColumnsPlaceholder />,
+      label: "3 Columns",
+      id: "3Col",
+      group: "columns",
     },
     {
-      Component: <ContactFormComponentPlaceholder />,
-      label: "Contact",
-      id: "contactForm",
-      group: "elements",
+      Component: <FourColumnsPlaceholder />,
+      label: "4 Columns",
+      id: "4Col",
+      group: "columns",
     },
     {
-      Component: <CheckoutPlaceholder />,
-      label: "Checkout",
-      id: "paymentForm",
-      group: "elements",
+      Component: <FiveColumnsPlaceholder />,
+      label: "5 Columns",
+      id: "5Col",
+      group: "columns",
     },
     {
-      Component: <LinkPlaceholder />,
-      label: "Link",
-      id: "link",
-      group: "elements",
+      Component: <SixColumnsPlaceholder />,
+      label: "6 Columns",
+      id: "6Col",
+      group: "columns",
+    },
+    {
+      Component: <SevenColumnsPlaceholder />,
+      label: "7 Columns",
+      id: "7Col",
+      group: "columns",
+    },
+    
+    // Form Elements
+    {
+      Component: <TextInputPlaceholder />,
+      label: "Text Input",
+      id: "textInput",
+      group: "forms",
+    },
+    {
+      Component: <SelectPlaceholder />,
+      label: "Select",
+      id: "select",
+      group: "forms",
+    },
+    {
+      Component: <CheckboxPlaceholder />,
+      label: "Checkbox",
+      id: "checkbox",
+      group: "forms",
+    },
+    {
+      Component: <RadioPlaceholder />,
+      label: "Radio",
+      id: "radio",
+      group: "forms",
+    },
+    {
+      Component: <TextareaPlaceholder />,
+      label: "Textarea",
+      id: "textarea",
+      group: "forms",
     },
   ];
 
   return (
-    <Accordion type="multiple" className="w-full" defaultValue={["Layout", "Elements"]}>
-      <AccordionItem value="Layout" className="px-6 py-0 border-y-[1px]">
-        <AccordionTrigger className="!no-underline">Layout</AccordionTrigger>
-        <AccordionContent className="flex flex-wrap gap-2 ">
-          {elements
-            .filter((element) => element.group === "layout")
-            .map((element) => (
-              <div key={element.id} className="flex-col items-center justify-center flex">
-                {element.Component}
-                <span className="text-muted-foreground">{element.label}</span>
-              </div>
-            ))}
-        </AccordionContent>
-      </AccordionItem>
-      <AccordionItem value="Elements" className="px-6 py-0 ">
-        <AccordionTrigger className="!no-underline">Elements</AccordionTrigger>
-        <AccordionContent className="flex flex-wrap gap-2 ">
-          {elements
-            .filter((element) => element.group === "elements")
-            .map((element) => (
-              <div key={element.id} className="flex-col items-center justify-center flex">
-                {element.Component}
-                <span className="text-muted-foreground">{element.label}</span>
-              </div>
-            ))}
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
+    <div className="bg-slate-900 h-full">
+      <Accordion type="multiple" className="w-full" defaultValue={["General", "Columns", "Forms"]}>
+        <AccordionItem value="General" className="px-4 py-0 border-slate-700 border-b">
+          <AccordionTrigger className="!no-underline text-white hover:text-slate-300 py-4">
+            <span className="font-semibold">General</span>
+          </AccordionTrigger>
+          <AccordionContent className="pb-4">
+            <div className="grid grid-cols-2 gap-2">
+              {elements
+                .filter((element) => element.group === "general")
+                .map((element) => (
+                  <div key={element.id} className="flex-col items-center justify-center flex gap-1">
+                    {element.Component}
+                    <span className="text-slate-400 text-[10px] text-center leading-tight">{element.label}</span>
+                  </div>
+                ))}
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+        
+        <AccordionItem value="Columns" className="px-4 py-0 border-slate-700 border-b">
+          <AccordionTrigger className="!no-underline text-white hover:text-slate-300 py-4">
+            <span className="font-semibold">Columns</span>
+          </AccordionTrigger>
+          <AccordionContent className="pb-4">
+            <div className="grid grid-cols-2 gap-2">
+              {elements
+                .filter((element) => element.group === "columns")
+                .map((element) => (
+                  <div key={element.id} className="flex-col items-center justify-center flex gap-1">
+                    {element.Component}
+                    <span className="text-slate-400 text-[10px] text-center leading-tight">{element.label}</span>
+                  </div>
+                ))}
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+        
+        <AccordionItem value="Forms" className="px-4 py-0">
+          <AccordionTrigger className="!no-underline text-white hover:text-slate-300 py-4">
+            <span className="font-semibold">Forms</span>
+          </AccordionTrigger>
+          <AccordionContent className="pb-4">
+            <div className="grid grid-cols-2 gap-2">
+              {elements
+                .filter((element) => element.group === "forms")
+                .map((element) => (
+                  <div key={element.id} className="flex-col items-center justify-center flex gap-1">
+                    {element.Component}
+                    <span className="text-slate-400 text-[10px] text-center leading-tight">{element.label}</span>
+                  </div>
+                ))}
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    </div>
   );
 };
 

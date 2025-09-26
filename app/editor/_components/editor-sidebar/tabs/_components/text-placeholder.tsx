@@ -14,11 +14,11 @@ const TextPlaceholder = (props: Props) => {
       onDragStart={(e) => {
         handleDragState(e, 'text')
       }}
-      className=" h-14 w-14 bg-muted rounded-lg flex items-center justify-center"
+      className="h-12 w-12 bg-slate-700 rounded-lg flex items-center justify-center cursor-grab hover:bg-slate-600 transition-colors border border-slate-600"
     >
       <TypeIcon
-        size={40}
-        className="text-muted-foreground"
+        size={28}
+        className="text-slate-300"
       />
     </div>
   )

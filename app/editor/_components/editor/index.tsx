@@ -74,7 +74,9 @@ const Editor = ({ liveMode }: Props) => {
           <EyeOff />
         </Button>
       )}
-      {Array.isArray(state.editor.elements) && state.editor.elements.map((childElement) => <Recursive key={childElement.id} element={childElement} />)}
+      {Array.isArray(state.editor.elements) && state.editor.elements.map((childElement) => (
+        <Recursive key={childElement.id} element={childElement} />
+      ))}
     </div>
   );
 };

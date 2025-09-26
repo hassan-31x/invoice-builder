@@ -3,6 +3,8 @@ import Container from './container'
 import ImageComponent from './image'
 import DividerComponent from './divider'
 import FormInputComponent from './form-input'
+import PageBreakComponent from './page-break'
+import TableComponent from './table'
 // import VideoComponent from './video'
 // import LinkComponent from './link-component'
 // import ContactFormComponent from './contact-form-component'
@@ -38,15 +40,17 @@ const Recursive = ({ element }: Props) => {
       return <ImageComponent element={element} />
     case 'divider':
       return <DividerComponent element={element} />
+    case 'pageBreak':
+      return <PageBreakComponent element={element} />
     case 'textInput':
     case 'select':
     case 'checkbox':
     case 'radio':
     case 'textarea':
       return <FormInputComponent element={element} />
-    case 'spacer':
-    case 'pageBreak':
     case 'table':
+      return <TableComponent element={element} />
+    case 'spacer':
     case 'barcode':
     case 'qrCode':
     case 'signature':

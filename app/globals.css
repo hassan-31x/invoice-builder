@@ -113,3 +113,141 @@ B (255 */
       scrollbar-width: none;  /* Firefox */
   }
 }
+
+/* A4 Invoice Builder Styles */
+@layer components {
+  .a4-container {
+    /* A4 dimensions: 210mm x 297mm */
+    width: 210mm;
+    min-height: 297mm;
+    max-width: 794px; /* A4 width in pixels at 96 DPI */
+    margin: 0 auto;
+    page-break-after: always;
+    position: relative;
+  }
+
+  /* Print styles for A4 */
+  @media print {
+    .a4-container {
+      width: 210mm;
+      height: 297mm;
+      margin: 0;
+      box-shadow: none;
+      border: none;
+      page-break-after: always;
+    }
+    
+    /* Hide editor elements when printing */
+    .editor-controls,
+    .sidebar,
+    .navigation {
+      display: none !important;
+    }
+  }
+
+  /* Page break handling */
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+    margin-top: 20mm;
+    padding-top: 20mm;
+    border-top: 2px dashed #e5e7eb;
+  }
+
+  /* Invoice specific styles */
+  .invoice-content {
+    min-height: calc(297mm - 40mm); /* A4 height minus padding */
+    position: relative;
+  }
+
+  /* Auto page break when content overflows */
+  .invoice-page {
+    height: calc(297mm - 40mm);
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .invoice-page:last-child {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* Page number styling */
+  .page-number {
+    position: absolute;
+    bottom: 10mm;
+    right: 10mm;
+    font-size: 10pt;
+    color: #6b7280;
+  }
+
+  /* Header and footer areas */
+  .invoice-header {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 15px;
+  }
+
+  .invoice-footer {
+    margin-top: auto;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 15px;
+    position: sticky;
+    bottom: 0;
+  }
+
+  /* Grid system for invoice layout */
+  .invoice-grid {
+    display: grid;
+    gap: 1rem;
+    height: 100%;
+  }
+
+  .invoice-row {
+    display: flex;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .invoice-col {
+    flex: 1;
+  }
+
+  /* Form elements in invoice context */
+  .invoice-form-element {
+    margin-bottom: 1rem;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Table styling for invoices */
+  .invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    page-break-inside: avoid;
+  }
+
+  .invoice-table th,
+  .invoice-table td {
+    border: 1px solid #d1d5db;
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  .invoice-table th {
+    background-color: #f9fafb;
+    font-weight: 600;
+  }
+
+  /* Responsive adjustments */
+  @media screen and (max-width: 900px) {
+    .a4-container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 15mm;
+    }
+  }
+}

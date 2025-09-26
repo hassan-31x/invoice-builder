@@ -19,7 +19,7 @@ import { toast } from "sonner"
 type Props = {}
 
 const EditorNavigation = (props: Props) => {
-  const [name, setName] = useState('Landing Page')
+  const [name, setName] = useState('Invoice 1')
 
   const dispatch = useDispatch()
   const state = useSelector((state: RootState) => state.builder)
@@ -101,14 +101,10 @@ const EditorNavigation = (props: Props) => {
               className="border-none h-5 m-0 p-0 text-lg"
               onBlur={handleOnBlurTitleChange}
             />
-            <span className="text-sm text-muted-foreground">
-            {/* Path: /{funnelPageDetails.pathName} */}
-              Path: /
-            </span>
           </div>
         </aside>
 
-        <aside>
+        {/* <aside>
           <Tabs
             defaultValue="Desktop"
             className="w-fit "
@@ -159,7 +155,7 @@ const EditorNavigation = (props: Props) => {
               </Tooltip>
             </TabsList>
           </Tabs>
-        </aside>
+        </aside> */}
 
         <aside className="flex items-center gap-2">
           <Button
@@ -191,14 +187,14 @@ const EditorNavigation = (props: Props) => {
             <Redo2 />
           </Button>
           <div className="flex flex-col item-center mr-4">
-            <div className="flex flex-row items-center gap-4">
+            {/* <div className="flex flex-row items-center gap-4">
               Draft
               <Switch
                 // disabled
                 defaultChecked={true}
               />
               Publish
-            </div>
+            </div> */}
             <span className="text-muted-foreground text-sm">
               {/* Last updated {funnelPageDetails.updatedAt.toLocaleDateString()} */}
               Last updated {new Date().toLocaleDateString()}
